@@ -36,7 +36,7 @@ fun UjjwalApp() {
     var mode by remember { mutableStateOf("Text to Video") }
     var message by remember { mutableStateOf("अपना वीडियो बनाने का आइडिया लिखें।") }
     var selectedPhoto by remember { mutableStateOf<Uri?>(null) }
-    var serverUrl by remember { mutableStateOf("https://ujjwal-ai-video-server.onrender.com") }
+    var serverUrl by remember { mutableStateOf("https://ujjwal-ai-video-server-ffns.onrender.com") }
     var busy by remember { mutableStateOf(false) }
     var videoBytes by remember { mutableStateOf<ByteArray?>(null) }
 
@@ -68,7 +68,7 @@ fun UjjwalApp() {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text("UJJWAL AI", style = MaterialTheme.typography.headlineLarge)
-                Text("AI Video Maker • Version 1.4", style = MaterialTheme.typography.titleMedium)
+                Text("AI Video Maker • Version 1.5", style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(20.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { mode = "Text to Video" }, modifier = Modifier.weight(1f)) { Text("Text to Video") }
@@ -97,7 +97,7 @@ fun UjjwalApp() {
                     singleLine = true
                 )
                 Spacer(Modifier.height(6.dp))
-                Text("सर्वर अभी होस्ट होना और AI टोकन लगना बाकी है।", style = MaterialTheme.typography.bodySmall)
+                Text("सर्वर जुड़ गया है। AI वीडियो के लिए सर्वर पर HF_TOKEN सेट होना जरूरी है।", style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(14.dp))
                 Button(
                     enabled = !busy && prompt.isNotBlank() && mode == "Text to Video",
