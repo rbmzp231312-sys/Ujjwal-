@@ -125,8 +125,8 @@ fun UjjwalApp() {
                                     if (status in 200..299) {
                                         val bytes = connection.inputStream.use { it.readBytes() }
                                         if (bytes.isEmpty()) throw Exception("सर्वर ने खाली वीडियो भेजा।")
-                                        videoBytes = bytes
                                         Handler(Looper.getMainLooper()).post {
+                                            videoBytes = bytes
                                             busy = false
                                             message = "वीडियो तैयार है (${bytes.size / 1024 / 1024} MB)। सेव करने के लिए नीचे दबाएँ।"
                                         }
