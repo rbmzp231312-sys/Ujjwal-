@@ -47,7 +47,7 @@ fun UjjwalApp() {
                 context.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
                 message = "वीडियो फोन में सेव हो गया है।"
             } catch (e: Exception) {
-                message = "वीडियो सेव नहीं हुआ: \${e.localizedMessage ?: "Storage error"}"
+                message = "वीडियो सेव नहीं हुआ: ${e.localizedMessage ?: "Storage error"}"
             }
         }
     }
@@ -126,7 +126,7 @@ fun UjjwalApp() {
                                         videoBytes = bytes
                                         context.runOnUiThread {
                                             busy = false
-                                            message = "वीडियो तैयार है (\${bytes.size / 1024 / 1024} MB)। सेव करने के लिए नीचे दबाएँ।"
+                                            message = "वीडियो तैयार है (${bytes.size / 1024 / 1024} MB)। सेव करने के लिए नीचे दबाएँ।"
                                         }
                                     } else {
                                         val err = connection.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
@@ -136,7 +136,7 @@ fun UjjwalApp() {
                                 } catch (e: Exception) {
                                     context.runOnUiThread {
                                         busy = false
-                                        message = "सर्वर से वीडियो नहीं बना: \${e.localizedMessage ?: "Connection error"}"
+                                        message = "सर्वर से वीडियो नहीं बना: ${e.localizedMessage ?: "Connection error"}"
                                     }
                                 } finally {
                                     connection?.disconnect()
