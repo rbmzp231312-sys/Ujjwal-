@@ -2,6 +2,8 @@ package com.ujjwal.aivideomaker
 
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -124,7 +126,7 @@ fun UjjwalApp() {
                                         val bytes = connection.inputStream.use { it.readBytes() }
                                         if (bytes.isEmpty()) throw Exception("सर्वर ने खाली वीडियो भेजा।")
                                         videoBytes = bytes
-                                        context.runOnUiThread {
+                                        Handler(Looper.getMainLooper()).post {
                                             busy = false
                                             message = "वीडियो तैयार है (${bytes.size / 1024 / 1024} MB)। सेव करने के लिए नीचे दबाएँ।"
                                         }
@@ -134,7 +136,7 @@ fun UjjwalApp() {
                                         throw Exception(detail)
                                     }
                                 } catch (e: Exception) {
-                                    context.runOnUiThread {
+                                    Handler(Looper.getMainLooper()).post {
                                         busy = false
                                         message = "सर्वर से वीडियो नहीं बना: ${e.localizedMessage ?: "Connection error"}"
                                     }
