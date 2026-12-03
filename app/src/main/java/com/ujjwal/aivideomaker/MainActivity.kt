@@ -36,7 +36,7 @@ fun UjjwalApp() {
     var mode by remember { mutableStateOf("Text to Video") }
     var message by remember { mutableStateOf("अपना वीडियो बनाने का आइडिया लिखें।") }
     var selectedPhoto by remember { mutableStateOf<Uri?>(null) }
-    var serverUrl by remember { mutableStateOf("https://ujjwal-ai-video-server-ffns.onrender.com") }
+    var serverUrl by remember { mutableStateOf("https://ujjwal-ai-video-server-c51z.onrender.com") }
     var busy by remember { mutableStateOf(false) }
     var videoBytes by remember { mutableStateOf<ByteArray?>(null) }
 
